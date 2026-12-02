@@ -142,7 +142,8 @@ hr{border:none;border-top:2px dashed var(--ink);margin:16px 0}
   </article>
 </main>
 
-<script src="content.js"></script>
+<!-- content.js всегда свежий: браузер не берёт старую копию из кеша -->
+<script>document.write('<script src="content.js?v='+Date.now()+'"><\/script>')</script>
 <script src="thermo.js"></script>
 <script src="lead.js"></script>
 <script>

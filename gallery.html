@@ -133,7 +133,8 @@ html{scroll-behavior:smooth}
   <button class="nav next" id="next" aria-label="Следующий">▶</button>
 </div>
 
-<script src="content.js"></script>
+<!-- content.js всегда свежий: браузер не берёт старую копию из кеша -->
+<script>document.write('<script src="content.js?v='+Date.now()+'"><\/script>')</script>
 <script src="lead.js"></script>
 <script>
 // Список фото и видео берётся из content.js (его меняет приложение «Касса NISEMENOV»).
