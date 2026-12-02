@@ -149,10 +149,10 @@ window.SITE={
   },
   "phone": "+79296835929",
   "links": {
-    "telegram": "",
-    "whatsapp": "https://wa.me/79296835929",
-    "instagram": "",
-    "channel": ""
+    "telegram": "https://t.me/NISEMENOV_HIKZ",
+    "whatsapp": "https://wa.me/qr/KF5MW6OK5AFQO1",
+    "instagram": "https://www.instagram.com/nisemenov_?igsh=azNhenV5NzhkMmQ2&utm_source=qr",
+    "channel": "https://t.me/NISEMENOV_HIKZ_ART"
   },
   "leadUrl": "https://nisemenov-zayavki.kolyasemenov3000.workers.dev",
   "gallery": [
