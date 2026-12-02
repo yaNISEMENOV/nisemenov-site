@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NISEMENOV — фото и видео</title>
+<link rel="icon" type="image/png" href="img/logo-small.png">
+<link rel="apple-touch-icon" href="img/logo-small.png">
+<link href="https://fonts.googleapis.com/css2?family=PT+Mono&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Urban Calligraphy";src:url(fonts/urban-calligraphy.ttf) format("truetype");font-display:swap}
+:root{--desk:#17141f;--paper:#fbfaf5;--ink:#1b1b1b;--fade:#6d6a63;--pink:#b0105a;--fg:#f4eefc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--desk);color:var(--fg);font-family:Onest,sans-serif;font-size:16px;line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid #ffe84a;outline-offset:3px}
+.mask{-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+
+/* принтер как на главной */
+.printer{position:sticky;top:0;z-index:10;width:min(560px,96vw);margin:0 auto;height:64px;padding-bottom:12px;background:#2c2833;border-radius:0 0 16px 16px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 20px;font-size:13px;color:#cfc8dc}
+.printer::after{content:"";position:absolute;left:40px;right:40px;bottom:6px;height:5px;border-radius:3px;background:#0c0b10}
+.pl-left{display:flex;align-items:center;gap:8px}
+.home{display:flex;border-radius:50%}
+.home:hover .pface{transform:rotate(-10deg) scale(1.1)}
+.pface{transition:transform .2s;width:34px;height:auto;margin:-6px 0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.back{font-family:"PT Mono",monospace;font-weight:700;text-decoration:none;background:var(--paper);color:var(--ink);padding:7px 12px;border-radius:999px}
+.back:hover{background:#ffe84a}
+.pills{display:flex;gap:6px}
+.back.hot{background:var(--pink);color:#fff}
+.back.hot:hover{background:#ffe84a;color:var(--ink)}
+html{scroll-behavior:smooth}
+#zayavka{scroll-margin-top:90px}
+@media(max-width:600px){.pl-left .ptxt{display:none}}
+
+/* шапка-чек */
+.head{width:min(460px,92vw);margin:-6px auto 0;background:var(--paper);color:var(--ink);font-family:"PT Mono",monospace;padding:30px 24px 34px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.head .logo{font-family:"Urban Calligraphy",cursive;font-size:58px;line-height:1;transform:scaleX(1.3);margin:4px 0 8px}
+.head hr{border:none;border-top:2px dashed var(--ink);margin:14px 0}
+.head h1{font-size:17px;font-weight:700;letter-spacing:.04em}
+.tabs{display:flex;justify-content:center;gap:6px;margin-top:14px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:14px;background:none;border:2px solid var(--ink);color:var(--ink);padding:6px 12px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.tabs button span{opacity:.6}
+
+/* лента кадров */
+.wall{max-width:1180px;margin:0 auto;padding:7vh 4vw 6vh;columns:3 280px;column-gap:28px}
+.slip{break-inside:avoid;display:block;width:100%;margin:0 0 30px;background:var(--paper);color:var(--ink);font-family:"PT Mono",monospace;font-size:13px;padding:12px 12px 22px;border:none;text-align:left;cursor:zoom-in;
+ box-shadow:0 18px 40px rgba(0,0,0,.45);transition:transform .25s}
+.slip:hover{transform:rotate(0) translateY(-4px)!important}
+.slip .top{display:flex;justify-content:space-between;margin-bottom:8px}
+.slip .ph{position:relative;display:block}
+.slip img{display:block;width:100%;height:auto;background:#ddd}
+.slip .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(251,250,245,.92);display:grid;place-items:center;font-size:22px;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.slip .bc{height:22px;margin-top:10px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 8px,var(--ink) 8px 9px,transparent 9px 12px)}
+.slip.vid .top b{color:var(--pink)}
+.empty{column-span:all;text-align:center;color:#cfc8dc;font-family:"PT Mono",monospace;padding:6vh 0}
+
+/* заявка в конце */
+.end{width:min(460px,92vw);margin:0 auto 16vh;background:var(--paper);color:var(--ink);font-family:"PT Mono",monospace;font-size:15px;padding:28px 24px 40px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.end .c{text-align:center}
+.end hr{border:none;border-top:2px dashed var(--ink);margin:14px 0}
+.end h2{font-size:17px;font-weight:700;margin-bottom:4px}
+.end .sub{font-size:13px;color:var(--fade);margin-bottom:8px}
+.own{display:grid;gap:8px;margin:6px 0 4px}
+.own label{display:grid;gap:2px;font-size:13px;color:var(--fade)}
+.own input{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:none;border-bottom:2px dotted var(--ink);padding:4px 0}
+.own input:focus{outline:none;border-bottom-style:solid}
+.own button{font:inherit;font-weight:700;background:var(--ink);color:var(--paper);border:none;padding:12px;cursor:pointer}
+.own button:hover{background:var(--pink)}
+.own button:disabled{opacity:.5;cursor:wait}
+.own .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.own .err{color:var(--pink);font-size:13px}
+.row{display:flex;justify-content:space-between;gap:14px}
+.row span:last-child{white-space:nowrap;text-align:right}
+.row.st span:last-child{font-weight:700}
+.newrow{animation:np .6s steps(14) both}@keyframes np{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.phone{display:block;text-align:center;font-size:22px;font-weight:700;text-decoration:none}
+.bcd{height:46px;margin-top:14px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 8px,var(--ink) 8px 9px,transparent 9px 12px)}
+
+/* просмотр */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,8,14,.94);display:none;align-items:center;justify-content:center;padding:70px 16px 24px}
+.lb.on{display:flex}
+.frame{background:var(--paper);color:var(--ink);font-family:"PT Mono",monospace;padding:14px 14px 26px;max-width:min(1000px,100%);max-height:100%;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.frame .media{min-height:0;display:flex;justify-content:center}
+.frame img,.frame video{display:block;max-width:100%;max-height:calc(100vh - 190px);object-fit:contain;background:#000}
+.frame .cap{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:14px}
+.lb .ctl{position:fixed;top:14px;right:14px;display:flex;gap:8px}
+.lb button{font:inherit;font-family:"PT Mono",monospace;font-size:18px;width:48px;height:48px;border:none;border-radius:50%;background:var(--paper);color:var(--ink);cursor:pointer}
+.lb button:hover{background:#ffe84a}
+.lb .nav{position:fixed;top:50%;transform:translateY(-50%)}
+.lb .prev{left:14px}.lb .next{right:14px}
+
+@media(max-width:640px){.wall{column-gap:18px}.lb .nav{top:auto;bottom:16px;transform:none}.frame img,.frame video{max-height:calc(100vh - 230px)}}
+@media(prefers-reduced-motion:reduce){.slip{transition:none}}
+</style>
+</head>
+<body>
+<div class="printer"><span class="pl-left"><a class="home" href="index.html" aria-label="На главную"><img class="pface" src="img/logo-small.png" alt=""></a><span class="ptxt">NISEMENOV · фото и видео</span></span><span class="pills"><a class="back" href="index.html">← к чеку</a><a class="back hot" href="#zayavka">Связаться</a></span></div>
+
+<header class="head mask">
+  <div>ТАНЦПОЛ · КАССА №1 · 24/7</div>
+  <div class="logo">NiSEMENOV</div>
+  <hr>
+  <h1>ФОТО И ВИДЕО С ВЫСТУПЛЕНИЙ</h1>
+  <div class="tabs" role="group" aria-label="Что показать" id="tabs"></div>
+</header>
+
+<main class="wall" id="wall" aria-live="polite"></main>
+
+<section class="end mask" id="zayavka" aria-labelledby="ltitle">
+  <div class="c">ТАНЦПОЛ · КАССА №1 · 24/7</div>
+  <hr>
+  <h2 id="ltitle">ЗАЯВКА НА ВАШ ПРАЗДНИК</h2>
+  <p class="sub">Понравилось? Оставьте заявку — она сразу придёт мне в Телеграм.</p>
+  <form class="own" id="own" novalidate>
+    <label>Праздник<input name="event" placeholder="свадьба, корпоратив…" maxlength="40" required></label>
+    <label>Когда<input name="date" placeholder="например, 14 марта" maxlength="30"></label>
+    <label>Как с вами связаться<input name="contact" placeholder="@ник в Телеграме, телефон или ссылка" maxlength="120" required></label>
+    <label class="hp" aria-hidden="true">Не заполняйте<input name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="err" role="alert"></p>
+    <button>Отправить заявку</button>
+  </form>
+  <div id="ownrows"></div>
+  <hr>
+  <a class="phone" href="tel:+79296835929">+7 929 683-59-29</a>
+  <div class="bcd"></div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр">
+  <div class="ctl"><button id="close" aria-label="Закрыть">✕</button></div>
+  <button class="nav prev" id="prev" aria-label="Предыдущий">◀</button>
+  <figure class="frame mask"><div class="media" id="media"></div><figcaption class="cap"><span id="capL"></span><span id="capR"></span></figcaption></figure>
+  <button class="nav next" id="next" aria-label="Следующий">▶</button>
+</div>
+
+<script src="lead.js"></script>
+<script>
+// Список фото и видео. Чтобы добавить видео:
+// {type:'video', src:'gallery/имя.mp4', thumb:'gallery/thumbs/обложка.jpg'}
+const MEDIA=[
+ {type:'photo',src:'img/IMG_4862.jpg',thumb:'gallery/thumbs/IMG_4862.jpg'},
+ {type:'photo',src:'img/IMG_8849.jpg',thumb:'gallery/thumbs/IMG_8849.jpg'},
+ {type:'photo',src:'img/IMG_9283.jpg',thumb:'gallery/thumbs/IMG_9283.jpg'},
+ {type:'photo',src:'img/IMG_8647.jpg',thumb:'gallery/thumbs/IMG_8647.jpg'},
+ {type:'photo',src:'img/IMG_9213.jpg',thumb:'gallery/thumbs/IMG_9213.jpg'},
+ {type:'photo',src:'img/IMG_8803.jpg',thumb:'gallery/thumbs/IMG_8803.jpg'},
+];
+const wall=document.getElementById('wall'),tabs=document.getElementById('tabs');
+let filter='all',list=[];
+const num=i=>String(i+1).padStart(2,'0');
+function drawTabs(){const c={all:MEDIA.length,photo:MEDIA.filter(m=>m.type==='photo').length,video:MEDIA.filter(m=>m.type==='video').length};
+ tabs.innerHTML='';[['all','Всё'],['photo','Фото'],['video','Видео']].forEach(([k,t])=>{const b=document.createElement('button');b.innerHTML=`${t} <span>${c[k]}</span>`;b.setAttribute('aria-pressed',filter===k);b.onclick=()=>{filter=k;drawTabs();drawWall()};tabs.appendChild(b)})}
+function drawWall(){list=MEDIA.filter(m=>filter==='all'||m.type===filter);wall.innerHTML='';
+ if(!list.length){wall.innerHTML='<p class="empty">Видео скоро появятся. А пока — фото.</p>';return}
+ list.forEach((m,i)=>{const b=document.createElement('button');b.className='slip mask'+(m.type==='video'?' vid':'');b.style.transform=`rotate(${((i*37)%5-2)*.6}deg)`;
+  b.setAttribute('aria-label',(m.type==='video'?'Видео ':'Фото ')+num(i));
+  b.innerHTML=`<span class="top"><b>КАДР №${num(i)}</b><span>${m.type==='video'?'▶ ВИДЕО':'ФОТО'}</span></span><span class="ph"><img src="${m.thumb||m.src}" alt="" loading="lazy">${m.type==='video'?'<span class="play">▶</span>':''}</span><span class="bc"></span>`;
+  b.onclick=()=>open(i);wall.appendChild(b)})}
+// просмотр
+const lb=document.getElementById('lb'),media=document.getElementById('media'),capL=document.getElementById('capL'),capR=document.getElementById('capR');
+let cur=0,lastFocus=null;
+function show(){const m=list[cur];media.innerHTML='';
+ if(m.type==='video'){const v=document.createElement('video');v.src=m.src;v.controls=true;v.playsInline=true;v.autoplay=true;if(m.thumb)v.poster=m.thumb;media.appendChild(v)}
+ else{const im=document.createElement('img');im.src=m.src;im.alt='Фото '+num(cur);media.appendChild(im)}
+ capL.textContent=`КАДР №${num(cur)}`;capR.textContent=`${cur+1} / ${list.length}`}
+function open(i){cur=i;lastFocus=document.activeElement;show();lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('close').focus()}
+function close(){lb.classList.remove('on');media.innerHTML='';document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+function go(d){cur=(cur+d+list.length)%list.length;show()}
+document.getElementById('close').onclick=close;document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+let sx=null;media.addEventListener('pointerdown',e=>sx=e.clientX);media.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)go(e.clientX<sx?1:-1);sx=null});
+drawTabs();drawWall();
+initLeadForm(document.getElementById('own'),document.getElementById('ownrows'));
+</script>
+</body>
+</html>

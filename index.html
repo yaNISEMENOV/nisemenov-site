@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NISEMENOV — open-format диджей</title>
+<link rel="icon" type="image/png" href="img/logo-small.png">
+<link rel="apple-touch-icon" href="img/logo-small.png">
+<link href="https://fonts.googleapis.com/css2?family=PT+Mono&family=Onest:wght@400;500;700&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
+<style>
+:root{--desk:#17141f;--paper:#fbfaf5;--ink:#1b1b1b;--fade:#6d6a63;--mag:#c4206e;--bub:#2a2140;--fg:#f4eefc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--desk);color:var(--fg);font-family:Onest,sans-serif;font-size:16px;line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid #ffe84a;outline-offset:3px}
+
+.printer{position:sticky;top:0;z-index:10;width:min(560px,96vw);margin:0 auto;height:64px;padding-bottom:12px;background:#2c2833;border-radius:0 0 16px 16px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:13px;color:#cfc8dc}
+.printer::after{content:"";position:absolute;left:40px;right:40px;bottom:6px;height:5px;border-radius:3px;background:#0c0b10}
+.cnt{font-family:"PT Mono",monospace}.cnt b{color:#ffe84a}
+.led.busy{background:#ffe84a}
+.pl-left{display:flex;align-items:center;gap:8px}
+.home{display:flex;border-radius:50%}
+.home:hover .pface{transform:rotate(-10deg) scale(1.1)}
+.pface{transition:transform .2s;width:34px;height:auto;margin:-6px 0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.note b{display:flex!important;align-items:center;gap:6px}
+.ava{width:22px;height:auto}
+.sticker{display:block;width:150px;margin:16px auto 6px;transform:rotate(-7deg);filter:drop-shadow(2px 4px 0 rgba(0,0,0,.18))}
+.gal-pill{font-family:"PT Mono",monospace;font-weight:700;text-decoration:none;background:#fbfaf5;color:#1b1b1b;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.gal-pill:hover{background:#ffe84a}
+.pills{display:flex;gap:6px}
+.gal-pill.hot{background:#b0105a;color:#fff}
+.gal-pill.hot:hover{background:#ffe84a;color:#1b1b1b}
+html{scroll-behavior:smooth}
+#contacts{scroll-margin-top:110px}
+@media(max-width:600px){.pl-left .ptxt{display:none}}
+.gal-btn{display:flex;justify-content:space-between;align-items:center;margin:16px 0 4px;padding:14px 16px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;font-size:16px}
+.gal-btn:hover{background:#b0105a}
+#now{display:none}
+.pl-left{white-space:nowrap}
+.cnt{display:none}
+.led{display:inline-block;width:8px;height:8px;border-radius:50%;background:#46e06c;margin-right:8px}
+
+.stage{position:relative;width:min(460px,92vw);margin:-6px auto 0;padding-bottom:16vh}
+.paper{position:relative;background:var(--paper);color:var(--ink);font-family:"PT Mono",monospace;font-size:15px;line-height:1.5;padding:34px 26px 60px;
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;
+ box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.paper>*{position:relative;z-index:1}
+.c{text-align:center}
+@font-face{font-family:"Urban Calligraphy";src:url(fonts/urban-calligraphy.ttf) format("truetype");font-display:swap}
+.logo{font-family:"Urban Calligraphy","Sedgwick Ave Display",cursive;font-weight:400;font-size:58px;line-height:1;margin:6px 0 10px;transform:scaleX(1.3)}
+hr{border:none;border-top:2px dashed var(--ink);margin:16px 0}
+.row{display:flex;justify-content:space-between;gap:14px}
+.row span:last-child{white-space:nowrap;text-align:right}
+.h{font-weight:700;margin:4px 0 6px}
+.small{font-size:13px;color:var(--fade)}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:700}
+.strike{text-decoration:line-through;text-decoration-color:#e0103a;text-decoration-thickness:3px}
+.accent{color:#b0105a;font-weight:700;text-align:center;letter-spacing:.04em;padding:4px 0}
+.snap{cursor:pointer;display:block;width:100%;aspect-ratio:16/10;margin:8px 0 4px;image-rendering:auto}
+.photo{width:100%;display:block;filter:grayscale(1) contrast(1.6) brightness(1.15);mix-blend-mode:multiply;margin:6px 0}
+.bc{height:56px;margin-top:16px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 8px,var(--ink) 8px 9px,transparent 9px 12px)}
+.phone{display:block;text-align:center;font-size:24px;font-weight:700;text-decoration:none;margin:14px 0 4px;letter-spacing:.02em}
+.phone:hover{text-decoration:underline}
+.links{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.links a{display:block;text-align:center;text-decoration:none;border:2px solid var(--ink);padding:10px;font-weight:700}
+.links a:hover,.links button:hover{background:var(--ink);color:var(--paper)}
+.links button{font:inherit;font-weight:700;background:none;border:2px dashed var(--ink);padding:10px;cursor:pointer;color:var(--ink)}
+.own{display:grid;gap:8px;margin:6px 0 4px}
+.own label{display:grid;gap:2px;font-size:13px;color:var(--fade)}
+.own input{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:none;border-bottom:2px dotted var(--ink);padding:4px 0}
+.own input:focus{outline:none;border-bottom-style:solid}
+.own button{font:inherit;font-weight:700;background:var(--ink);color:var(--paper);border:none;padding:10px;cursor:pointer}
+.own button:disabled{opacity:.5;cursor:wait}
+.own .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.own .err{color:#b0105a;font-size:13px;min-height:0}
+.row.st span:last-child{font-weight:700}
+.newrow{animation:np .6s steps(14) both}@keyframes np{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+/* line printing */
+.pl{clip-path:inset(0 100% 0 0);transition:clip-path .5s steps(12)}
+.pl.on{clip-path:inset(0 0 0 0)}
+
+/* margin chat */
+.note{position:absolute;left:calc(100% + 28px);width:250px;background:var(--bub);color:var(--fg);border-radius:18px 18px 18px 6px;padding:10px 14px;font-size:15px;opacity:0;transform:translateX(-10px);transition:.4s}
+.note.l{left:auto;right:calc(100% + 28px);border-radius:18px 18px 6px 18px}
+.note.on{opacity:1;transform:none}
+.note b{display:block;font-size:12px;color:#ff7ab3;margin-bottom:2px}
+@media(max-width:1100px){.note{position:relative;left:auto!important;right:auto!important;top:auto!important;width:auto;margin:14px 0;transform:none}}
+@media(prefers-reduced-motion:reduce){.pl{clip-path:none;transition:none}.note{transition:none}}
+</style>
+</head>
+<body>
+<div class="printer"><span class="pl-left"><a class="home" href="index.html" aria-label="На главную"><img class="pface" src="img/logo-small.png" alt=""></a><span class="led" id="led"></span><span class="ptxt">NISEMENOV</span></span><span class="cnt">строк: <b id="lc">0</b></span><span id="now"></span><span class="pills"><a class="gal-pill" href="gallery.html">Фото и видео</a><a class="gal-pill hot" href="#contacts">Связаться</a></span></div>
+
+<main class="stage" id="stage">
+  <div class="note on" style="top:40px"><b><img class="ava" src="img/logo-small.png" alt="">NISEMENOV</b>Привет! Это мой чек. Листайте вниз — он печатается 🧾</div>
+  <article class="paper" id="paper">
+    <div class="c pl">ТАНЦПОЛ · КАССА №1 · 24/7</div>
+    <div class="c logo">NiSEMENOV</div>
+    <div class="c pl">OPEN-FORMAT ДИДЖЕЙ</div>
+    <div class="c pl small">резидент московских ресто-клубов и баров</div>
+    <a class="gal-btn" href="gallery.html"><span>ФОТО И ВИДЕО</span><span>смотреть →</span></a>
+    <hr>
+    <div class="c pl small">снимок танцпола — нажмите, чтобы включить музыку</div>
+    <canvas class="snap" id="snap" aria-label="Тепловой снимок танцпола"></canvas>
+    <div class="accent pl">НАСТРОЕНИЕ ВСЕГДА СО МНОЙ</div>
+    <hr>
+    <div class="h pl" id="res">РЕЗИДЕНЦИИ</div>
+    <div class="row pl"><span>Молодежь</span></div>
+    <div class="row pl"><span>Виновница</span></div>
+    <div class="row pl"><span>Танцы</span></div>
+    <div class="row pl"><span>Игристый</span></div>
+    <div class="row pl"><span>Зеленая собака</span></div>
+    <div class="row pl"><span>Ты где?</span></div>
+    <div class="row pl"><span>Сиртаки и вино</span></div>
+    <div class="row pl"><span>90-е</span></div>
+    <div class="row pl"><span>Буква Ю</span></div>
+    <div class="row pl"><span>Мероприятий проведено</span><span>300+</span></div>
+    <hr>
+    <div class="h pl" id="gen">МОИ ЛЮБИМЫЕ МУЗЫКАЛЬНЫЕ ЖАНРЫ · OPEN-FORMAT</div>
+    <div class="row pl"><span>R&amp;B/Soul</span><span>92 BPM</span></div>
+    <div class="row pl"><span>Hip-Hop</span><span>95 BPM</span></div>
+    <div class="row pl"><span>Latino</span><span>100 BPM</span></div>
+    <div class="row pl"><span>Folk</span><span>110 BPM</span></div>
+    <div class="row pl"><span>Amapiano</span><span>112 BPM</span></div>
+    <div class="row pl"><span>Disco/Funk</span><span>115 BPM</span></div>
+    <div class="row pl"><span>Pop</span><span>118 BPM</span></div>
+    <div class="row pl"><span>Any House</span><span>124 BPM</span></div>
+    <div class="row pl"><span>90's</span><span>128 BPM</span></div>
+    <div class="row pl"><span>EDM</span><span>128 BPM</span></div>
+    <div class="row pl"><span>Rock</span><span>130 BPM</span></div>
+    <div class="row pl"><span>Garage</span><span>132 BPM</span></div>
+    <div class="row pl"><span>Bassline</span><span>138 BPM</span></div>
+    <div class="row pl"><span>Trap</span><span>140 BPM</span></div>
+    <div class="row pl"><span>D&amp;B</span><span>174 BPM</span></div>
+    <p class="pl small" style="margin-top:8px">Сочетание подбираю под событие: свадьба, корпоратив, народные гуляния или клуб. Опыт работы с детьми помогает найти подход даже там, где всё потеряно.</p>
+    <div class="accent pl">НЕ БОЮСЬ МИКРОФОНА</div>
+    <hr>
+    <img class="photo" src="img/IMG_9283.jpg" alt="NISEMENOV на ночной заправке">
+    <div class="h pl" id="why">ПОЧЕМУ Я</div>
+    <div class="row pl"><span>Плейлист под ваши пожелания</span><span>✓</span></div>
+    <div class="row pl"><span>Образ под дресс-код</span><span>✓</span></div>
+    <div class="row pl"><span>Приезд заранее, саунд-чек</span><span>✓</span></div>
+    <div class="row pl"><span>Микрофон</span><span>не страшен</span></div>
+    <div class="row pl"><span>Настроение</span><span>∞</span></div>
+    <div class="row pl"><span class="strike">Грустный диджей на фото</span></div>
+    <div class="row pl"><span>Остальные качества</span><span>при знакомстве</span></div>
+    <hr>
+    <div class="h pl" id="ev">БОЛЬШИЕ СОБЫТИЯ</div>
+    <div class="pl">Новогодняя ночь на ВДНХ / Парк Горького</div>
+    <div class="pl">«Лето в Москве»</div>
+    <div class="pl">Performance Marketing Awards</div>
+    <div class="pl">Т-Банк, Альфа, Донстрой, Didenok Team</div>
+    <div class="pl">Сотрудничество: Redday, Два дивана</div>
+    <div class="pl">Соорганизатор «Лиги диджеев»</div>
+    <hr>
+    <div class="tot pl"><span>ИТОГО:</span><span>ТАНЦПОЛ ПОЛНЫЙ</span></div>
+    <hr>
+    <div class="h pl">ЗАЯВКА НА ВАШ ПРАЗДНИК</div>
+    <form class="own" id="own" novalidate>
+      <label>Праздник<input id="oe" name="event" placeholder="свадьба, корпоратив…" maxlength="40" required></label>
+      <label>Когда<input id="od" name="date" placeholder="например, 14 марта" maxlength="30"></label>
+      <label>Как с вами связаться<input id="oc" name="contact" placeholder="@ник в Телеграме, телефон или ссылка" maxlength="120" required></label>
+      <label class="hp" aria-hidden="true">Не заполняйте<input name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="err" id="oerr" role="alert"></p>
+      <button id="osend">Отправить заявку</button>
+    </form>
+    <div id="ownrows"></div>
+    <hr>
+    <div class="c pl" id="end">СПАСИБО ЗА ВЕЧЕРИНКУ!</div>
+    <img class="sticker" src="img/logo.png" alt="Логотип NISEMENOV">
+    <a class="phone" id="contacts" href="tel:+79296835929">+7 929 683-59-29</a>
+    <a class="gal-btn" href="gallery.html"><span>ФОТО И ВИДЕО</span><span>смотреть →</span></a>
+    <div class="links"><a href="#">Написать в Telegram</a><a href="https://wa.me/79296835929" target="_blank" rel="noopener">Написать в WhatsApp</a><a href="#">Нельзяграм</a><a href="#">Перейти в телеграм-канал</a></div>
+    <div class="bc"></div>
+  </article>
+</main>
+
+<script src="thermo.js"></script>
+<script src="lead.js"></script>
+<script>
+const now=new Date();document.getElementById('now').textContent=now.toLocaleDateString('ru-RU')+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+// тепловой снимок на чеке
+const S=Thermo(document.getElementById('snap'),{w:200,h:125,people:120});setTimeout(()=>S.set(.85),600);
+
+// построчная печать при прокрутке
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.pl').forEach(el=>io.observe(el));
+
+// заметки Коли на полях
+const notes=[["res","Здесь можно услышать меня вживую 🎧",""],["gen","Это не плейлист по порядку — жанры смешиваю под зал 🤙","l"],["why","Вот тут главное. Особенно предпоследняя строчка 😎",""],["ev","Самые большие сцены, где я играл 🤌","l"],["end","Оставьте заявку чуть выше — она сразу придёт мне в Телеграм ❤️",""]];
+const stage=document.getElementById('stage'),paper=document.getElementById('paper');
+const noteEls=notes.map(([id,t,side])=>{const n=document.createElement('div');n.className='note '+side;n.innerHTML='<b><img class="ava" src="img/logo-small.png" alt="">NISEMENOV</b>'+t;
+ if(innerWidth>1100){stage.appendChild(n)}else{document.getElementById(id).after(n)}return[n,document.getElementById(id)]});
+// широкий экран: заметки на полях; узкий и планшет: сразу под своей строкой.
+// Пересчитываем при каждом изменении ширины, чтобы заметки не съезжали.
+function place(){const wide=innerWidth>1100;
+ noteEls.forEach(([n,a])=>{if(wide){if(n.parentNode!==stage)stage.appendChild(n);n.style.top=(a.offsetTop+paper.offsetTop-4)+'px'}
+  else{n.style.top='';if(a.nextElementSibling!==n)a.after(n)}})}
+place();addEventListener('resize',place);new ResizeObserver(()=>{if(innerWidth>1100)place()}).observe(paper);
+const io2=new IntersectionObserver(es=>es.forEach(e=>{const p=noteEls.find(x=>x[1]===e.target);if(p&&e.isIntersecting)setTimeout(()=>p[0].classList.add('on'),400)}),{threshold:1});
+noteEls.forEach(([,a])=>io2.observe(a));
+
+// счётчик напечатанных строк
+let lines=0;const lc=document.getElementById('lc'),led=document.getElementById('led');
+const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){lines++;lc.textContent=lines;led.classList.add('busy');clearTimeout(window._lt);window._lt=setTimeout(()=>led.classList.remove('busy'),400);io3.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.pl').forEach(el=>io3.observe(el));
+// снимок: включить музыку
+let snapOn=true;document.getElementById('snap').onclick=()=>{snapOn=!snapOn;S.set(snapOn?.85:0)};
+function popNote(t){const n=document.createElement('div');n.className='note on';n.style.position='fixed';n.style.left='auto';n.style.right='24px';n.style.bottom='24px';n.style.top='auto';n.style.zIndex=20;n.innerHTML='<b><img class="ava" src="img/logo-small.png" alt="">NISEMENOV</b>'+t;document.body.appendChild(n);setTimeout(()=>{n.classList.remove('on');setTimeout(()=>n.remove(),500)},3200)}
+// своя строка
+initLeadForm(document.getElementById('own'),document.getElementById('ownrows'),()=>popNote('Заявка у меня в Телеграме. Скоро напишу вам 🙌'));
+</script>
+</body>
+</html>
