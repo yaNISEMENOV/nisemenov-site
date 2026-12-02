@@ -153,7 +153,7 @@ window.SITE={
     "instagram": "",
     "channel": ""
   },
-  "leadUrl": "",
+  "leadUrl": "https://nisemenov-zayavki.kolyasemenov3000.workers.dev",
   "gallery": [
     {
       "type": "photo",
