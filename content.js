@@ -157,14 +157,21 @@ window.SITE={
   "leadUrl": "https://nisemenov-zayavki.kolyasemenov3000.workers.dev",
   "gallery": [
     {
-      "type": "photo",
-      "src": "img/p-1796236000422-0.jpg",
-      "thumb": "gallery/thumbs/p-1796236000422-0.jpg"
+      "type": "video",
+      "src": "https://vk.com/video155098219_456239030",
+      "embed": "https://vk.com/video_ext.php?oid=155098219&id=456239030&hd=2",
+      "key": "vk155098219_456239030",
+      "thumb": "gallery/thumbs/c-vk155098219_456239030.jpg"
     },
     {
       "type": "photo",
-      "src": "img/IMG_4862.jpg",
-      "thumb": "gallery/thumbs/IMG_4862.jpg"
+      "src": "img/IMG_8803.jpg",
+      "thumb": "gallery/thumbs/IMG_8803.jpg"
+    },
+    {
+      "type": "photo",
+      "src": "img/p-1796236000422-0.jpg",
+      "thumb": "gallery/thumbs/p-1796236000422-0.jpg"
     },
     {
       "type": "photo",
@@ -183,13 +190,13 @@ window.SITE={
     },
     {
       "type": "photo",
-      "src": "img/IMG_9213.jpg",
-      "thumb": "gallery/thumbs/IMG_9213.jpg"
+      "src": "img/IMG_4862.jpg",
+      "thumb": "gallery/thumbs/IMG_4862.jpg"
     },
     {
       "type": "photo",
-      "src": "img/IMG_8803.jpg",
-      "thumb": "gallery/thumbs/IMG_8803.jpg"
+      "src": "img/IMG_9213.jpg",
+      "thumb": "gallery/thumbs/IMG_9213.jpg"
     }
   ]
 };
