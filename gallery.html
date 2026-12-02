@@ -122,7 +122,7 @@ html{scroll-behavior:smooth}
   </form>
   <div id="ownrows"></div>
   <hr>
-  <a class="phone" href="tel:+79296835929">+7 929 683-59-29</a>
+  <a class="phone" id="gphone"></a>
   <div class="bcd"></div>
 </section>
 
@@ -133,18 +133,11 @@ html{scroll-behavior:smooth}
   <button class="nav next" id="next" aria-label="Следующий">▶</button>
 </div>
 
+<script src="content.js"></script>
 <script src="lead.js"></script>
 <script>
-// Список фото и видео. Чтобы добавить видео:
-// {type:'video', src:'gallery/имя.mp4', thumb:'gallery/thumbs/обложка.jpg'}
-const MEDIA=[
- {type:'photo',src:'img/IMG_4862.jpg',thumb:'gallery/thumbs/IMG_4862.jpg'},
- {type:'photo',src:'img/IMG_8849.jpg',thumb:'gallery/thumbs/IMG_8849.jpg'},
- {type:'photo',src:'img/IMG_9283.jpg',thumb:'gallery/thumbs/IMG_9283.jpg'},
- {type:'photo',src:'img/IMG_8647.jpg',thumb:'gallery/thumbs/IMG_8647.jpg'},
- {type:'photo',src:'img/IMG_9213.jpg',thumb:'gallery/thumbs/IMG_9213.jpg'},
- {type:'photo',src:'img/IMG_8803.jpg',thumb:'gallery/thumbs/IMG_8803.jpg'},
-];
+// Список фото и видео берётся из content.js (его меняет приложение «Касса NISEMENOV»).
+const MEDIA=(window.SITE&&SITE.gallery)||[];
 const wall=document.getElementById('wall'),tabs=document.getElementById('tabs');
 let filter='all',list=[];
 const num=i=>String(i+1).padStart(2,'0');
@@ -172,6 +165,7 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==
 let sx=null;media.addEventListener('pointerdown',e=>sx=e.clientX);media.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)go(e.clientX<sx?1:-1);sx=null});
 drawTabs();drawWall();
 initLeadForm(document.getElementById('own'),document.getElementById('ownrows'));
+(function(){const ph=(SITE.phone||'').replace(/[^\d+]/g,''),c=document.getElementById('gphone');if(!ph)return c.remove();c.href='tel:'+ph;const m=ph.match(/^\+7(\d{3})(\d{3})(\d{2})(\d{2})$/);c.textContent=m?`+7 ${m[1]} ${m[2]}-${m[3]}-${m[4]}`:SITE.phone})();
 </script>
 </body>
 </html>

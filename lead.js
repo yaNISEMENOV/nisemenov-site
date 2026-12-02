@@ -1,7 +1,6 @@
 // Форма заявки — общая для главной и галереи.
-// Адрес посредника в Cloudflare (Worker). Вписать один раз после настройки, например:
-// const LEAD_URL='https://nisemenov-zayavki.ИМЯ.workers.dev';
-const LEAD_URL='';
+// Адрес посредника в Cloudflare (Worker) — задаётся в приложении «Касса NISEMENOV» (content.js → leadUrl).
+const LEAD_URL=(window.SITE&&SITE.leadUrl)||'';
 
 // form — <form> с полями event, date, contact, website (ловушка), .err и кнопкой;
 // rows — куда допечатать строки после отправки; onDone — что сделать после успеха.

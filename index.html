@@ -93,68 +93,34 @@ hr{border:none;border-top:2px dashed var(--ink);margin:16px 0}
 <div class="printer"><span class="pl-left"><a class="home" href="index.html" aria-label="На главную"><img class="pface" src="img/logo-small.png" alt=""></a><span class="led" id="led"></span><span class="ptxt">NISEMENOV</span></span><span class="cnt">строк: <b id="lc">0</b></span><span id="now"></span><span class="pills"><a class="gal-pill" href="gallery.html">Фото и видео</a><a class="gal-pill hot" href="#contacts">Связаться</a></span></div>
 
 <main class="stage" id="stage">
-  <div class="note on" style="top:40px"><b><img class="ava" src="img/logo-small.png" alt="">NISEMENOV</b>Привет! Это мой чек. Листайте вниз — он печатается 🧾</div>
+  <div class="note on" style="top:40px"><b><img class="ava" src="img/logo-small.png" alt="">NISEMENOV</b><span id="hello"></span></div>
   <article class="paper" id="paper">
-    <div class="c pl">ТАНЦПОЛ · КАССА №1 · 24/7</div>
-    <div class="c logo">NiSEMENOV</div>
-    <div class="c pl">OPEN-FORMAT ДИДЖЕЙ</div>
-    <div class="c pl small">резидент московских ресто-клубов и баров</div>
+    <div class="c pl" data-t="top"></div>
+    <div class="c logo" data-t="logo"></div>
+    <div class="c pl" data-t="role"></div>
+    <div class="c pl small" data-t="sub"></div>
     <a class="gal-btn" href="gallery.html"><span>ФОТО И ВИДЕО</span><span>смотреть →</span></a>
     <hr>
     <div class="c pl small">снимок танцпола — нажмите, чтобы включить музыку</div>
     <canvas class="snap" id="snap" aria-label="Тепловой снимок танцпола"></canvas>
-    <div class="accent pl">НАСТРОЕНИЕ ВСЕГДА СО МНОЙ</div>
+    <div class="accent pl" data-t="accent1"></div>
     <hr>
-    <div class="h pl" id="res">РЕЗИДЕНЦИИ</div>
-    <div class="row pl"><span>Молодежь</span></div>
-    <div class="row pl"><span>Виновница</span></div>
-    <div class="row pl"><span>Танцы</span></div>
-    <div class="row pl"><span>Игристый</span></div>
-    <div class="row pl"><span>Зеленая собака</span></div>
-    <div class="row pl"><span>Ты где?</span></div>
-    <div class="row pl"><span>Сиртаки и вино</span></div>
-    <div class="row pl"><span>90-е</span></div>
-    <div class="row pl"><span>Буква Ю</span></div>
-    <div class="row pl"><span>Мероприятий проведено</span><span>300+</span></div>
+    <div class="h pl" id="res" data-t="venuesTitle"></div>
+    <div id="venues"></div>
     <hr>
-    <div class="h pl" id="gen">МОИ ЛЮБИМЫЕ МУЗЫКАЛЬНЫЕ ЖАНРЫ · OPEN-FORMAT</div>
-    <div class="row pl"><span>R&amp;B/Soul</span><span>92 BPM</span></div>
-    <div class="row pl"><span>Hip-Hop</span><span>95 BPM</span></div>
-    <div class="row pl"><span>Latino</span><span>100 BPM</span></div>
-    <div class="row pl"><span>Folk</span><span>110 BPM</span></div>
-    <div class="row pl"><span>Amapiano</span><span>112 BPM</span></div>
-    <div class="row pl"><span>Disco/Funk</span><span>115 BPM</span></div>
-    <div class="row pl"><span>Pop</span><span>118 BPM</span></div>
-    <div class="row pl"><span>Any House</span><span>124 BPM</span></div>
-    <div class="row pl"><span>90's</span><span>128 BPM</span></div>
-    <div class="row pl"><span>EDM</span><span>128 BPM</span></div>
-    <div class="row pl"><span>Rock</span><span>130 BPM</span></div>
-    <div class="row pl"><span>Garage</span><span>132 BPM</span></div>
-    <div class="row pl"><span>Bassline</span><span>138 BPM</span></div>
-    <div class="row pl"><span>Trap</span><span>140 BPM</span></div>
-    <div class="row pl"><span>D&amp;B</span><span>174 BPM</span></div>
-    <p class="pl small" style="margin-top:8px">Сочетание подбираю под событие: свадьба, корпоратив, народные гуляния или клуб. Опыт работы с детьми помогает найти подход даже там, где всё потеряно.</p>
-    <div class="accent pl">НЕ БОЮСЬ МИКРОФОНА</div>
+    <div class="h pl" id="gen" data-t="genresTitle"></div>
+    <div id="genres"></div>
+    <p class="pl small" style="margin-top:8px" data-t="genresText"></p>
+    <div class="accent pl" data-t="accent2"></div>
     <hr>
-    <img class="photo" src="img/IMG_9283.jpg" alt="NISEMENOV на ночной заправке">
-    <div class="h pl" id="why">ПОЧЕМУ Я</div>
-    <div class="row pl"><span>Плейлист под ваши пожелания</span><span>✓</span></div>
-    <div class="row pl"><span>Образ под дресс-код</span><span>✓</span></div>
-    <div class="row pl"><span>Приезд заранее, саунд-чек</span><span>✓</span></div>
-    <div class="row pl"><span>Микрофон</span><span>не страшен</span></div>
-    <div class="row pl"><span>Настроение</span><span>∞</span></div>
-    <div class="row pl"><span class="strike">Грустный диджей на фото</span></div>
-    <div class="row pl"><span>Остальные качества</span><span>при знакомстве</span></div>
+    <img class="photo" id="mainphoto" alt="NISEMENOV">
+    <div class="h pl" id="why" data-t="whyTitle"></div>
+    <div id="whylist"></div>
     <hr>
-    <div class="h pl" id="ev">БОЛЬШИЕ СОБЫТИЯ</div>
-    <div class="pl">Новогодняя ночь на ВДНХ / Парк Горького</div>
-    <div class="pl">«Лето в Москве»</div>
-    <div class="pl">Performance Marketing Awards</div>
-    <div class="pl">Т-Банк, Альфа, Донстрой, Didenok Team</div>
-    <div class="pl">Сотрудничество: Redday, Два дивана</div>
-    <div class="pl">Соорганизатор «Лиги диджеев»</div>
+    <div class="h pl" id="ev" data-t="eventsTitle"></div>
+    <div id="events"></div>
     <hr>
-    <div class="tot pl"><span>ИТОГО:</span><span>ТАНЦПОЛ ПОЛНЫЙ</span></div>
+    <div class="tot pl"><span id="tot0"></span><span id="tot1"></span></div>
     <hr>
     <div class="h pl">ЗАЯВКА НА ВАШ ПРАЗДНИК</div>
     <form class="own" id="own" novalidate>
@@ -167,18 +133,36 @@ hr{border:none;border-top:2px dashed var(--ink);margin:16px 0}
     </form>
     <div id="ownrows"></div>
     <hr>
-    <div class="c pl" id="end">СПАСИБО ЗА ВЕЧЕРИНКУ!</div>
+    <div class="c pl" id="end" data-t="thanks"></div>
     <img class="sticker" src="img/logo.png" alt="Логотип NISEMENOV">
-    <a class="phone" id="contacts" href="tel:+79296835929">+7 929 683-59-29</a>
+    <a class="phone" id="contacts"></a>
     <a class="gal-btn" href="gallery.html"><span>ФОТО И ВИДЕО</span><span>смотреть →</span></a>
-    <div class="links"><a href="#">Написать в Telegram</a><a href="https://wa.me/79296835929" target="_blank" rel="noopener">Написать в WhatsApp</a><a href="#">Нельзяграм</a><a href="#">Перейти в телеграм-канал</a></div>
+    <div class="links"><a id="l-telegram">Написать в Telegram</a><a id="l-whatsapp">Написать в WhatsApp</a><a id="l-instagram">Нельзяграм</a><a id="l-channel">Перейти в телеграм-канал</a></div>
     <div class="bc"></div>
   </article>
 </main>
 
+<script src="content.js"></script>
 <script src="thermo.js"></script>
 <script src="lead.js"></script>
 <script>
+// Все тексты, списки и ссылки берутся из content.js (его меняет приложение «Касса NISEMENOV»).
+(function render(){const D=window.SITE,$=id=>document.getElementById(id);
+ const row=(a,b,strike)=>{const r=document.createElement('div');r.className='row pl';const x=document.createElement('span');x.textContent=a;if(strike)x.className='strike';r.appendChild(x);if(b){const y=document.createElement('span');y.textContent=b;r.appendChild(y)}return r};
+ document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=D[e.dataset.t]||''});
+ $('hello').textContent=D.hello;
+ D.venues.forEach(v=>$('venues').appendChild(row(v)));
+ if(D.eventsCount&&D.eventsCount[0])$('venues').appendChild(row(D.eventsCount[0],D.eventsCount[1]));
+ D.genres.forEach(([g,b])=>$('genres').appendChild(row(g,b)));
+ D.why.forEach(([a,b,st])=>$('whylist').appendChild(row(a,b,st)));
+ D.events.forEach(t=>{const d=document.createElement('div');d.className='pl';d.textContent=t;$('events').appendChild(d)});
+ $('tot0').textContent=D.total[0];$('tot1').textContent=D.total[1];
+ if(D.photo){$('mainphoto').src=D.photo}else $('mainphoto').remove();
+ ['accent1','accent2'].forEach(k=>{if(!D[k])document.querySelector(`[data-t="${k}"]`).remove()});
+ const ph=(D.phone||'').replace(/[^\d+]/g,'');const c=$('contacts');
+ if(ph){c.href='tel:'+ph;const m=ph.match(/^\+7(\d{3})(\d{3})(\d{2})(\d{2})$/);c.textContent=m?`+7 ${m[1]} ${m[2]}-${m[3]}-${m[4]}`:D.phone}else c.remove();
+ for(const k of ['telegram','whatsapp','instagram','channel']){const a=$('l-'+k),u=(D.links||{})[k];a.href=u||'#';if(u){a.target='_blank';a.rel='noopener'}}
+})();
 const now=new Date();document.getElementById('now').textContent=now.toLocaleDateString('ru-RU')+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
 // тепловой снимок на чеке
 const S=Thermo(document.getElementById('snap'),{w:200,h:125,people:120});setTimeout(()=>S.set(.85),600);
@@ -188,9 +172,9 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.pl').forEach(el=>io.observe(el));
 
 // заметки Коли на полях
-const notes=[["res","Здесь можно услышать меня вживую 🎧",""],["gen","Это не плейлист по порядку — жанры смешиваю под зал 🤙","l"],["why","Вот тут главное. Особенно предпоследняя строчка 😎",""],["ev","Самые большие сцены, где я играл 🤌","l"],["end","Оставьте заявку чуть выше — она сразу придёт мне в Телеграм ❤️",""]];
+const NT=SITE.notes||{};const notes=[["res",NT.res,""],["gen",NT.gen,"l"],["why",NT.why,""],["ev",NT.ev,"l"],["end",NT.end,""]].filter(n=>n[1]);
 const stage=document.getElementById('stage'),paper=document.getElementById('paper');
-const noteEls=notes.map(([id,t,side])=>{const n=document.createElement('div');n.className='note '+side;n.innerHTML='<b><img class="ava" src="img/logo-small.png" alt="">NISEMENOV</b>'+t;
+const noteEls=notes.map(([id,t,side])=>{const n=document.createElement('div');n.className='note '+side;n.innerHTML='<b><img class="ava" src="img/logo-small.png" alt="">NISEMENOV</b>';n.append(t);
  if(innerWidth>1100){stage.appendChild(n)}else{document.getElementById(id).after(n)}return[n,document.getElementById(id)]});
 // широкий экран: заметки на полях; узкий и планшет: сразу под своей строкой.
 // Пересчитываем при каждом изменении ширины, чтобы заметки не съезжали.
