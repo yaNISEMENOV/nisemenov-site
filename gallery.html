@@ -45,8 +45,11 @@ html{scroll-behavior:smooth}
 /* лента кадров */
 .wall{max-width:1180px;margin:0 auto;padding:7vh 4vw 6vh;columns:3 280px;column-gap:28px}
 .slip{break-inside:avoid;display:block;width:100%;margin:0 0 30px;background:var(--paper);color:var(--ink);font-family:"PT Mono",monospace;font-size:13px;padding:12px 12px 22px;border:none;text-align:left;cursor:zoom-in;
- box-shadow:0 18px 40px rgba(0,0,0,.45);transition:transform .25s}
-.slip:hover{transform:rotate(0) translateY(-4px)!important}
+ box-shadow:0 18px 40px rgba(0,0,0,.45)}
+/* карточка не двигается под курсором (иначе мигает) — приближается только фото внутри */
+.slip .ph{overflow:hidden}
+.slip .ph img{transition:transform .35s ease}
+.slip:hover .ph img,.slip:focus-visible .ph img{transform:scale(1.05)}
 .slip .top{display:flex;justify-content:space-between;margin-bottom:8px}
 .slip .ph{position:relative;display:block}
 .slip img{display:block;width:100%;height:auto;background:#ddd}
@@ -93,7 +96,7 @@ html{scroll-behavior:smooth}
 .lb .prev{left:14px}.lb .next{right:14px}
 
 @media(max-width:640px){.wall{column-gap:18px}.lb .nav{top:auto;bottom:16px;transform:none}.frame img,.frame video{max-height:calc(100vh - 230px)}}
-@media(prefers-reduced-motion:reduce){.slip{transition:none}}
+@media(prefers-reduced-motion:reduce){.slip .ph img{transition:none}}
 </style>
 </head>
 <body>
