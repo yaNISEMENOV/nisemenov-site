@@ -43,13 +43,15 @@ html{scroll-behavior:smooth}
 .tabs button span{opacity:.6}
 
 /* лента кадров */
-.wall{max-width:1180px;margin:0 auto;padding:7vh 4vw 6vh;columns:3 280px;column-gap:28px}
-.slip{break-inside:avoid;display:block;width:100%;margin:0 0 30px;background:var(--paper);color:var(--ink);font-family:"PT Mono",monospace;font-size:13px;padding:12px 12px 22px;border:none;text-align:left;cursor:zoom-in;
+/* обычные колонки (flex), а не газетные (columns): в газетных браузер мигает при наведении */
+.wall{max-width:1180px;margin:0 auto;padding:7vh 4vw 6vh;display:flex;gap:28px;align-items:flex-start}
+.wall .col{flex:1;min-width:0;display:flex;flex-direction:column}
+.wall .empty{flex:1}
+.slip{display:block;width:100%;margin:0 0 30px;background:var(--paper);color:var(--ink);font-family:"PT Mono",monospace;font-size:13px;padding:12px 12px 22px;border:none;text-align:left;cursor:zoom-in;
  box-shadow:0 18px 40px rgba(0,0,0,.45)}
 /* карточка не двигается под курсором (иначе мигает) — приближается только фото внутри */
-.slip .ph{overflow:hidden}
-.slip .ph img{transition:transform .35s ease}
-.slip:hover .ph img,.slip:focus-visible .ph img{transform:scale(1.05)}
+/* при наведении ничего не двигается — только номер кадра становится малиновым */
+.slip:hover .top b,.slip:focus-visible .top b{color:var(--pink)}
 .slip .top{display:flex;justify-content:space-between;margin-bottom:8px}
 .slip .ph{position:relative;display:block}
 .slip img{display:block;width:100%;height:auto;background:#ddd}
@@ -95,8 +97,7 @@ html{scroll-behavior:smooth}
 .lb .nav{position:fixed;top:50%;transform:translateY(-50%)}
 .lb .prev{left:14px}.lb .next{right:14px}
 
-@media(max-width:640px){.wall{column-gap:18px}.lb .nav{top:auto;bottom:16px;transform:none}.frame img,.frame video{max-height:calc(100vh - 230px)}}
-@media(prefers-reduced-motion:reduce){.slip .ph img{transition:none}}
+@media(max-width:640px){.wall{gap:18px}.lb .nav{top:auto;bottom:16px;transform:none}.frame img,.frame video{max-height:calc(100vh - 230px)}}
 </style>
 </head>
 <body>
@@ -151,10 +152,14 @@ function drawTabs(){const c={all:MEDIA.length,photo:MEDIA.filter(m=>m.type==='ph
  tabs.innerHTML='';[['all','Всё'],['photo','Фото'],['video','Видео']].forEach(([k,t])=>{const b=document.createElement('button');b.innerHTML=`${t} <span>${c[k]}</span>`;b.setAttribute('aria-pressed',filter===k);b.onclick=()=>{filter=k;drawTabs();drawWall()};tabs.appendChild(b)})}
 function drawWall(){list=MEDIA.filter(m=>filter==='all'||m.type===filter);wall.innerHTML='';
  if(!list.length){wall.innerHTML='<p class="empty">Видео скоро появятся. А пока — фото.</p>';return}
+ const n=nCols(),cols=[...Array(n)].map(()=>{const c=document.createElement('div');c.className='col';wall.appendChild(c);return c});
  list.forEach((m,i)=>{const b=document.createElement('button');b.className='slip mask'+(m.type==='video'?' vid':'');b.style.transform=`rotate(${((i*37)%5-2)*.6}deg)`;
   b.setAttribute('aria-label',(m.type==='video'?'Видео ':'Фото ')+num(i));
   b.innerHTML=`<span class="top"><b>КАДР №${num(i)}</b></span><span class="ph">${m.thumb||!m.embed?`<img src="${m.thumb||m.src}" alt="" loading="lazy">`:'<span class="noimg"></span>'}${m.type==='video'?'<span class="play">▶</span>':''}</span><span class="bc"></span>`;
-  b.onclick=()=>open(i);wall.appendChild(b)})}
+  b.onclick=()=>open(i);cols[i%n].appendChild(b)})}
+// сколько колонок по ширине экрана; при смене — переложить карточки
+function nCols(){return innerWidth<640?1:innerWidth<960?2:3}
+let lastCols=nCols();addEventListener('resize',()=>{if(nCols()!==lastCols){lastCols=nCols();drawWall()}});
 // просмотр
 const lb=document.getElementById('lb'),media=document.getElementById('media'),capL=document.getElementById('capL'),capR=document.getElementById('capR');
 let cur=0,lastFocus=null;
