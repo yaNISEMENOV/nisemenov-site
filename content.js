@@ -86,7 +86,7 @@ window.SITE={
   ],
   "genresText": "Сочетание подбираю под событие: свадьба, корпоратив, народные гуляния или клуб. Опыт работы с детьми помогает найти подход даже там, где всё потеряно.",
   "accent2": "НЕ БОЮСЬ МИКРОФОНА",
-  "topPhoto": "img/p-1796236000422-0.jpg",
+  "topPhoto": "img/p-1796306088525-0.jpg",
   "photo": "img/IMG_4862.jpg",
   "whyTitle": "ПОЧЕМУ Я",
   "why": [
@@ -156,6 +156,16 @@ window.SITE={
   },
   "leadUrl": "https://nisemenov-zayavki.kolyasemenov3000.workers.dev",
   "gallery": [
+    {
+      "type": "photo",
+      "src": "img/p-1796306088591-1.jpg",
+      "thumb": "gallery/thumbs/p-1796306088591-1.jpg"
+    },
+    {
+      "type": "photo",
+      "src": "img/p-1796306088525-0.jpg",
+      "thumb": "gallery/thumbs/p-1796306088525-0.jpg"
+    },
     {
       "type": "video",
       "src": "https://vk.com/video155098219_456239030",
