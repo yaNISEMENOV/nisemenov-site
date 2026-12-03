@@ -88,7 +88,7 @@ window.SITE={
   "accent2": "НЕ БОЮСЬ МИКРОФОНА",
   "topPhoto": "img/p-1796306088525-0.jpg",
   "photo": "img/IMG_4862.jpg",
-  "whyTitle": "ПОЧЕМУ Я",
+  "whyTitle": "ПОЧЕМУ ЙА?",
   "why": [
     [
       "Плейлист под ваши пожелания",
@@ -158,35 +158,8 @@ window.SITE={
   "gallery": [
     {
       "type": "photo",
-      "src": "img/p-1796306088591-1.jpg",
-      "thumb": "gallery/thumbs/p-1796306088591-1.jpg"
-    },
-    {
-      "type": "photo",
-      "src": "img/p-1796306088525-0.jpg",
-      "thumb": "gallery/thumbs/p-1796306088525-0.jpg"
-    },
-    {
-      "type": "video",
-      "src": "https://vk.com/video155098219_456239030",
-      "embed": "https://vk.com/video_ext.php?oid=155098219&id=456239030&hd=2",
-      "key": "vk155098219_456239030",
-      "thumb": "gallery/thumbs/c-vk155098219_456239030.jpg"
-    },
-    {
-      "type": "photo",
-      "src": "img/IMG_8803.jpg",
-      "thumb": "gallery/thumbs/IMG_8803.jpg"
-    },
-    {
-      "type": "photo",
-      "src": "img/p-1796236000422-0.jpg",
-      "thumb": "gallery/thumbs/p-1796236000422-0.jpg"
-    },
-    {
-      "type": "photo",
-      "src": "img/IMG_8849.jpg",
-      "thumb": "gallery/thumbs/IMG_8849.jpg"
+      "src": "img/IMG_8647.jpg",
+      "thumb": "gallery/thumbs/IMG_8647.jpg"
     },
     {
       "type": "photo",
@@ -195,8 +168,28 @@ window.SITE={
     },
     {
       "type": "photo",
-      "src": "img/IMG_8647.jpg",
-      "thumb": "gallery/thumbs/IMG_8647.jpg"
+      "src": "img/p-1796306518813-0.jpg",
+      "thumb": "gallery/thumbs/p-1796306518813-0.jpg"
+    },
+    {
+      "type": "photo",
+      "src": "img/IMG_8803.jpg",
+      "thumb": "gallery/thumbs/IMG_8803.jpg"
+    },
+    {
+      "type": "photo",
+      "src": "img/p-1796306542371-0.jpg",
+      "thumb": "gallery/thumbs/p-1796306542371-0.jpg"
+    },
+    {
+      "type": "photo",
+      "src": "img/IMG_9213.jpg",
+      "thumb": "gallery/thumbs/IMG_9213.jpg"
+    },
+    {
+      "type": "photo",
+      "src": "img/IMG_8849.jpg",
+      "thumb": "gallery/thumbs/IMG_8849.jpg"
     },
     {
       "type": "photo",
@@ -205,8 +198,8 @@ window.SITE={
     },
     {
       "type": "photo",
-      "src": "img/IMG_9213.jpg",
-      "thumb": "gallery/thumbs/IMG_9213.jpg"
+      "src": "img/p-1796306088525-0.jpg",
+      "thumb": "gallery/thumbs/p-1796306088525-0.jpg"
     }
   ]
 };
